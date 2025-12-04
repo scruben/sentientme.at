@@ -23,8 +23,8 @@
       /* --- GLOW LAYER --- */
       .glow-layer {
         stroke-width: 10px;
-        filter: url(#soft-glow);
-        opacity: 0.6;
+        filter: url(#deep-glow);
+        opacity: 0.8;
       }
       
       .blue-glow {
@@ -58,11 +58,11 @@
       }
 
       /* 
-         14s Cycle:
+         14s Cycle with Randomized Flicker Intervals
          0s - 9s (0% - 64.2%): OFF
-         9s - 10s (64.2% - 71.4%): FLICKER
+         9s - 10s (64.2% - 71.4%): RANDOM FLICKER
          10s - 13s (71.4% - 92.8%): ON
-         13s - 14s (92.8% - 100%): FLICKER
+         13s - 14s (92.8% - 100%): RANDOM FLICKER
       */
 
       @keyframes cycle-glow {
@@ -70,34 +70,40 @@
         0% { opacity: 0.02; }
         64% { opacity: 0.02; }
 
-        /* FLICKER PHASE 1 (9s - 10s) */
-        64.3% { opacity: 0.6; }
-        65% { opacity: 0.1; }
-        65.7% { opacity: 0.6; }
-        66.4% { opacity: 0.2; }
-        67.1% { opacity: 0.6; }
-        67.8% { opacity: 0.1; }
-        68.5% { opacity: 0.6; }
-        69.2% { opacity: 0.05; }
-        70% { opacity: 0.6; }
-        70.7% { opacity: 0.2; }
+        /* FLICKER PHASE 1 (9s - 10s) - Irregular timing */
+        64.3% { opacity: 0.6; } /* ON */
+        64.5% { opacity: 0.6; } /* Hold */
+        64.6% { opacity: 0.1; } /* OFF (Quick) */
+        65.2% { opacity: 0.1; } /* Hold OFF */
+        65.3% { opacity: 0.6; } /* ON */
+        66.8% { opacity: 0.6; } /* Long Hold ON */
+        66.9% { opacity: 0.05; } /* OFF */
+        67.5% { opacity: 0.05; } /* Hold OFF */
+        67.6% { opacity: 0.6; } /* ON */
+        68.0% { opacity: 0.6; } /* Hold */
+        68.1% { opacity: 0.1; } /* OFF */
+        69.5% { opacity: 0.1; } /* Long Hold OFF */
+        69.6% { opacity: 0.6; } /* ON */
         71.3% { opacity: 0.6; }
 
         /* ON PHASE (10s - 13s) */
         71.4% { opacity: 0.6; }
         92.7% { opacity: 0.6; }
 
-        /* FLICKER PHASE 2 (13s - 14s) */
-        92.8% { opacity: 0.1; }
-        93.5% { opacity: 0.6; }
-        94.2% { opacity: 0.2; }
-        95% { opacity: 0.6; }
-        95.7% { opacity: 0.1; }
-        96.4% { opacity: 0.6; }
-        97.1% { opacity: 0.05; }
-        97.8% { opacity: 0.6; }
-        98.5% { opacity: 0.2; }
-        99.2% { opacity: 0.6; }
+        /* FLICKER PHASE 2 (13s - 14s) - Different irregular timing */
+        92.8% { opacity: 0.05; } /* OFF */
+        93.2% { opacity: 0.05; } /* Hold */
+        93.3% { opacity: 0.6; } /* ON */
+        93.5% { opacity: 0.6; } /* Short Hold */
+        93.6% { opacity: 0.1; } /* OFF */
+        94.8% { opacity: 0.1; } /* Long Hold OFF */
+        94.9% { opacity: 0.6; } /* ON */
+        95.5% { opacity: 0.6; } /* Hold */
+        95.6% { opacity: 0.05; } /* OFF */
+        96.0% { opacity: 0.05; } /* Hold */
+        96.1% { opacity: 0.6; } /* ON */
+        98.5% { opacity: 0.6; } /* Long Hold ON */
+        98.6% { opacity: 0.05; } /* OFF */
         100% { opacity: 0.02; }
       }
 
@@ -108,15 +114,18 @@
 
         /* FLICKER PHASE 1 (9s - 10s) */
         64.3% { opacity: 1; stroke: #ffe0ff; }
-        65% { opacity: 0.3; stroke: #330033; }
-        65.7% { opacity: 1; stroke: #ffe0ff; }
-        66.4% { opacity: 0.5; stroke: #660066; }
-        67.1% { opacity: 1; stroke: #ffe0ff; }
-        67.8% { opacity: 0.3; stroke: #330033; }
-        68.5% { opacity: 1; stroke: #ffe0ff; }
-        69.2% { opacity: 0.2; stroke: #220022; }
-        70% { opacity: 1; stroke: #ffe0ff; }
-        70.7% { opacity: 0.5; stroke: #660066; }
+        64.5% { opacity: 1; stroke: #ffe0ff; }
+        64.6% { opacity: 0.3; stroke: #330033; }
+        65.2% { opacity: 0.3; stroke: #330033; }
+        65.3% { opacity: 1; stroke: #ffe0ff; }
+        66.8% { opacity: 1; stroke: #ffe0ff; }
+        66.9% { opacity: 0.2; stroke: #220022; }
+        67.5% { opacity: 0.2; stroke: #220022; }
+        67.6% { opacity: 1; stroke: #ffe0ff; }
+        68.0% { opacity: 1; stroke: #ffe0ff; }
+        68.1% { opacity: 0.3; stroke: #330033; }
+        69.5% { opacity: 0.3; stroke: #330033; }
+        69.6% { opacity: 1; stroke: #ffe0ff; }
         71.3% { opacity: 1; stroke: #ffe0ff; }
 
         /* ON PHASE (10s - 13s) */
@@ -124,23 +133,34 @@
         92.7% { opacity: 1; stroke: #ffe0ff; }
 
         /* FLICKER PHASE 2 (13s - 14s) */
-        92.8% { opacity: 0.3; stroke: #330033; }
+        92.8% { opacity: 0.2; stroke: #220022; }
+        93.2% { opacity: 0.2; stroke: #220022; }
+        93.3% { opacity: 1; stroke: #ffe0ff; }
         93.5% { opacity: 1; stroke: #ffe0ff; }
-        94.2% { opacity: 0.5; stroke: #660066; }
-        95% { opacity: 1; stroke: #ffe0ff; }
-        95.7% { opacity: 0.3; stroke: #330033; }
-        96.4% { opacity: 1; stroke: #ffe0ff; }
-        97.1% { opacity: 0.2; stroke: #220022; }
-        97.8% { opacity: 1; stroke: #ffe0ff; }
-        98.5% { opacity: 0.5; stroke: #660066; }
-        99.2% { opacity: 1; stroke: #ffe0ff; }
+        93.6% { opacity: 0.3; stroke: #330033; }
+        94.8% { opacity: 0.3; stroke: #330033; }
+        94.9% { opacity: 1; stroke: #ffe0ff; }
+        95.5% { opacity: 1; stroke: #ffe0ff; }
+        95.6% { opacity: 0.2; stroke: #220022; }
+        96.0% { opacity: 0.2; stroke: #220022; }
+        96.1% { opacity: 1; stroke: #ffe0ff; }
+        98.5% { opacity: 1; stroke: #ffe0ff; }
+        98.6% { opacity: 0.2; stroke: #220022; }
         100% { opacity: 0.1; stroke: #220022; }
       }
     </style>
     
-    <filter id="soft-glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    <filter id="deep-glow" x="-100%" y="-100%" width="300%" height="300%">
+      <!-- Core Glow -->
+      <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur1" />
+      <!-- Wide Ambient Glow -->
+      <feGaussianBlur in="SourceGraphic" stdDeviation="40" result="blur2" />
+      <!-- Merge -->
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
     </filter>
   </defs>
 
@@ -152,7 +172,6 @@
     <text class="neon-text glow-layer">
       <tspan class="blue-glow">Sentient</tspan>
       <tspan class="pink-glow" dx="-20">Me</tspan>
-      <!-- Tighter spacing for dot -->
       <tspan class="pink-glow flicker-glow" dx="-45">.</tspan>
       <tspan class="pink-glow flicker-glow" dx="-40">at</tspan>
     </text>
