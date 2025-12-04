@@ -22,9 +22,9 @@
 
       /* --- GLOW LAYER --- */
       .glow-layer {
-        stroke-width: 12px;
-        filter: url(#blur-filter);
-        opacity: 0.8;
+        stroke-width: 10px;
+        filter: url(#soft-glow);
+        opacity: 0.6;
       }
       
       .blue-glow {
@@ -41,83 +41,198 @@
       }
       
       .blue-tube {
-        stroke: #e0eaff; /* Whitish blue */
+        stroke: #e0eaff;
       }
       
       .pink-tube {
-        stroke: #ffe0ff; /* Whitish pink */
+        stroke: #ffe0ff;
       }
 
       /* --- ANIMATION --- */
       .flicker-glow {
-        animation: flicker-glow-anim 10s infinite step-end;
+        animation: faulty-fluorescent-glow 6s infinite;
       }
       
       .flicker-tube {
-        animation: flicker-tube-anim 10s infinite step-end;
+        animation: faulty-fluorescent-tube 6s infinite;
       }
 
-      @keyframes flicker-glow-anim {
-        0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
-          opacity: 0.8;
-        }
-        20%, 24%, 55% {
-          opacity: 0.2;
-        }
-        65% {
-          opacity: 0.05;
-        }
-        90% {
-          opacity: 0.8;
-        }
+      /* Hyper-Chaotic Flicker */
+      @keyframes faulty-fluorescent-glow {
+        0% { opacity: 0.6; }
+        1% { opacity: 0.1; }
+        2% { opacity: 0.6; }
+        3% { opacity: 0.6; }
+        4% { opacity: 0.2; }
+        5% { opacity: 0.6; }
+        6% { opacity: 0.1; }
+        7% { opacity: 0.6; }
+        8% { opacity: 0.6; }
+        9% { opacity: 0.3; }
+        10% { opacity: 0.6; }
+        11% { opacity: 0.1; }
+        12% { opacity: 0.6; }
+        13% { opacity: 0.6; }
+        14% { opacity: 0.2; }
+        15% { opacity: 0.6; }
+        16% { opacity: 0.6; }
+        17% { opacity: 0.1; }
+        18% { opacity: 0.6; }
+        19% { opacity: 0.6; }
+        20% { opacity: 0.3; }
+        21% { opacity: 0.6; }
+        22% { opacity: 0.6; }
+        23% { opacity: 0.1; }
+        24% { opacity: 0.6; }
+        25% { opacity: 0.6; }
+        26% { opacity: 0.2; }
+        27% { opacity: 0.6; }
+        28% { opacity: 0.6; }
+        29% { opacity: 0.1; }
+        30% { opacity: 0.6; }
+        31% { opacity: 0.6; }
+        32% { opacity: 0.3; }
+        33% { opacity: 0.6; }
+        34% { opacity: 0.6; }
+        35% { opacity: 0.1; }
+        36% { opacity: 0.6; }
+        37% { opacity: 0.6; }
+        38% { opacity: 0.2; }
+        39% { opacity: 0.6; }
+        40% { opacity: 0.6; }
+        41% { opacity: 0.1; }
+        42% { opacity: 0.6; }
+        43% { opacity: 0.6; }
+        44% { opacity: 0.3; }
+        45% { opacity: 0.6; }
+        46% { opacity: 0.6; }
+        47% { opacity: 0.1; }
+        48% { opacity: 0.6; }
+        49% { opacity: 0.6; }
+        50% { opacity: 0.2; }
+        
+        /* OFF PERIOD (~2s) */
+        55% { opacity: 0.02; }
+        85% { opacity: 0.02; }
+        
+        /* RESTART CHAOS */
+        86% { opacity: 0.6; }
+        87% { opacity: 0.1; }
+        88% { opacity: 0.6; }
+        89% { opacity: 0.6; }
+        90% { opacity: 0.2; }
+        91% { opacity: 0.6; }
+        92% { opacity: 0.1; }
+        93% { opacity: 0.6; }
+        94% { opacity: 0.6; }
+        95% { opacity: 0.3; }
+        96% { opacity: 0.6; }
+        97% { opacity: 0.1; }
+        98% { opacity: 0.6; }
+        99% { opacity: 0.6; }
+        100% { opacity: 0.2; }
       }
 
-      @keyframes flicker-tube-anim {
-        0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
-          opacity: 1;
-          stroke: #ffe0ff;
-        }
-        20%, 24%, 55% {
-          opacity: 0.5;
-          stroke: #660066; /* Dimmed tube color */
-        }
-        65% {
-          opacity: 0.1;
-          stroke: #330033; /* Off tube color */
-        }
-        90% {
-          opacity: 1;
-          stroke: #ffe0ff;
-        }
+      @keyframes faulty-fluorescent-tube {
+        0% { opacity: 1; stroke: #ffe0ff; }
+        1% { opacity: 0.3; stroke: #330033; }
+        2% { opacity: 1; stroke: #ffe0ff; }
+        3% { opacity: 1; stroke: #ffe0ff; }
+        4% { opacity: 0.5; stroke: #660066; }
+        5% { opacity: 1; stroke: #ffe0ff; }
+        6% { opacity: 0.3; stroke: #330033; }
+        7% { opacity: 1; stroke: #ffe0ff; }
+        8% { opacity: 1; stroke: #ffe0ff; }
+        9% { opacity: 0.6; stroke: #aa00aa; }
+        10% { opacity: 1; stroke: #ffe0ff; }
+        11% { opacity: 0.3; stroke: #330033; }
+        12% { opacity: 1; stroke: #ffe0ff; }
+        13% { opacity: 1; stroke: #ffe0ff; }
+        14% { opacity: 0.5; stroke: #660066; }
+        15% { opacity: 1; stroke: #ffe0ff; }
+        16% { opacity: 1; stroke: #ffe0ff; }
+        17% { opacity: 0.3; stroke: #330033; }
+        18% { opacity: 1; stroke: #ffe0ff; }
+        19% { opacity: 1; stroke: #ffe0ff; }
+        20% { opacity: 0.6; stroke: #aa00aa; }
+        21% { opacity: 1; stroke: #ffe0ff; }
+        22% { opacity: 1; stroke: #ffe0ff; }
+        23% { opacity: 0.3; stroke: #330033; }
+        24% { opacity: 1; stroke: #ffe0ff; }
+        25% { opacity: 1; stroke: #ffe0ff; }
+        26% { opacity: 0.5; stroke: #660066; }
+        27% { opacity: 1; stroke: #ffe0ff; }
+        28% { opacity: 1; stroke: #ffe0ff; }
+        29% { opacity: 0.3; stroke: #330033; }
+        30% { opacity: 1; stroke: #ffe0ff; }
+        31% { opacity: 1; stroke: #ffe0ff; }
+        32% { opacity: 0.6; stroke: #aa00aa; }
+        33% { opacity: 1; stroke: #ffe0ff; }
+        34% { opacity: 1; stroke: #ffe0ff; }
+        35% { opacity: 0.3; stroke: #330033; }
+        36% { opacity: 1; stroke: #ffe0ff; }
+        37% { opacity: 1; stroke: #ffe0ff; }
+        38% { opacity: 0.5; stroke: #660066; }
+        39% { opacity: 1; stroke: #ffe0ff; }
+        40% { opacity: 1; stroke: #ffe0ff; }
+        41% { opacity: 0.3; stroke: #330033; }
+        42% { opacity: 1; stroke: #ffe0ff; }
+        43% { opacity: 1; stroke: #ffe0ff; }
+        44% { opacity: 0.6; stroke: #aa00aa; }
+        45% { opacity: 1; stroke: #ffe0ff; }
+        46% { opacity: 1; stroke: #ffe0ff; }
+        47% { opacity: 0.3; stroke: #330033; }
+        48% { opacity: 1; stroke: #ffe0ff; }
+        49% { opacity: 1; stroke: #ffe0ff; }
+        50% { opacity: 0.5; stroke: #660066; }
+        
+        /* OFF PERIOD */
+        55% { opacity: 0.1; stroke: #220022; }
+        85% { opacity: 0.1; stroke: #220022; }
+        
+        /* RESTART CHAOS */
+        86% { opacity: 1; stroke: #ffe0ff; }
+        87% { opacity: 0.3; stroke: #330033; }
+        88% { opacity: 1; stroke: #ffe0ff; }
+        89% { opacity: 1; stroke: #ffe0ff; }
+        90% { opacity: 0.5; stroke: #660066; }
+        91% { opacity: 1; stroke: #ffe0ff; }
+        92% { opacity: 0.3; stroke: #330033; }
+        93% { opacity: 1; stroke: #ffe0ff; }
+        94% { opacity: 1; stroke: #ffe0ff; }
+        95% { opacity: 0.6; stroke: #aa00aa; }
+        96% { opacity: 1; stroke: #ffe0ff; }
+        97% { opacity: 0.3; stroke: #330033; }
+        98% { opacity: 1; stroke: #ffe0ff; }
+        99% { opacity: 1; stroke: #ffe0ff; }
+        100% { opacity: 0.5; stroke: #660066; }
       }
     </style>
     
-    <filter id="blur-filter" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
+    <filter id="soft-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur" />
       <feComposite in="SourceGraphic" in2="blur" operator="over" />
     </filter>
   </defs>
 
   <rect width="100%" height="100%" fill="#080808" />
 
-  <!-- Group to center and position -->
   <g transform="translate(500, 250)" text-anchor="middle">
     
-    <!-- GLOW LAYER (Background) -->
+    <!-- GLOW LAYER -->
     <text class="neon-text glow-layer">
-      <tspan class="blue-glow">sentient</tspan>
-      <!-- dx values adjust spacing to bring "me", ".", "at" closer -->
-      <tspan class="pink-glow" dx="-20">me</tspan>
-      <tspan class="pink-glow flicker-glow" dx="-15">.</tspan>
-      <tspan class="pink-glow flicker-glow" dx="-15">at</tspan>
+      <tspan class="blue-glow">Sentient</tspan>
+      <tspan class="pink-glow" dx="-20">Me</tspan>
+      <tspan class="pink-glow flicker-glow" dx="-30">.</tspan>
+      <tspan class="pink-glow flicker-glow" dx="-30">at</tspan>
     </text>
 
-    <!-- TUBE LAYER (Foreground) -->
+    <!-- TUBE LAYER -->
     <text class="neon-text tube-layer">
-      <tspan class="blue-tube">sentient</tspan>
-      <tspan class="pink-tube" dx="-20">me</tspan>
-      <tspan class="pink-tube flicker-tube" dx="-15">.</tspan>
-      <tspan class="pink-tube flicker-tube" dx="-15">at</tspan>
+      <tspan class="blue-tube">Sentient</tspan>
+      <tspan class="pink-tube" dx="-20">Me</tspan>
+      <tspan class="pink-tube flicker-tube" dx="-30">.</tspan>
+      <tspan class="pink-tube flicker-tube" dx="-30">at</tspan>
     </text>
     
   </g>
